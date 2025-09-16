@@ -1,36 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Buyer Leads Management
 
-## Getting Started
+A real estate lead management application for tracking and managing buyer inquiries. Built with Next.js, TypeScript, and SQLite.
 
-First, run the development server:
+## Setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### Prerequisites
+- Node.js 18+
+- npm or yarn
+
+### Environment Variables
+Create `.env.local`:
+
+```env
+# NextAuth Configuration
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=your-secret-key-here
+
+# Database Configuration
+DATABASE_URL=your-neon-postgresql-connection-string
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Installation & Running Locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Install dependencies
+npm install
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Generate database schema
+npm run db:generate
 
-## Learn More
+# Run database migrations
+npm run db:migrate
 
-To learn more about Next.js, take a look at the following resources:
+# Start development server
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Database Commands
 
-## Deploy on Vercel
+```bash
+# Generate new migration after schema changes
+npm run db:generate
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Apply migrations to database
+npm run db:migrate
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Open Drizzle Studio (database GUI)
+npm run db:studio
+```
+
+## Design Notes
+
+### Validation Strategy
+- **Location**: Validation schemas live in `src/lib/validations/`
+- **Client-side**: React Hook Form + Zod for immediate feedback
+- **Server-side**: Same Zod schemas for security validation
+- **Context-specific**: Separate schemas for create, update, and CSV import
+
+### SSR vs Client Rendering
+- **SSR**: List pages (`/buyers`) for SEO and initial load performance
+- **Client**: Interactive components (forms, modals) for better UX
+- **URL State**: Filters and pagination synced with URL parameters
+- **Server State**: Data fetching via SSR and API routes
+
+### Ownership Enforcement
+- **Database Level**: `ownerId` foreign key constraint
+- **API Level**: Ownership checks in all CRUD operations
+- **UI Level**: Users only see their own data
+- **Admin Override**: Special `admin` user can access all records
+- **Session**: NextAuth session provides user context for authorization
+
+## Implementation Status
+
+### ✅ Data Model (Complete)
+**Buyers Table**: All required fields implemented
+- `id` (UUID), `fullName` (2-80 chars), `email` (optional), `phone` (10-15 digits)
+- `city`, `propertyType`, `bhk` (conditional), `purpose`, `budgetMin/Max`, `timeline`, `source`, `status`, `notes`, `tags`, `ownerId`, `updatedAt`
+
+**Buyer History**: Change tracking implemented
+- `id`, `buyerId`, `changedBy`, `changedAt`, `diff` (JSON)
+
+### ✅ Pages & Flows (Complete)
+1. **Create Lead** (`/buyers/new`) - Full form with all validations
+2. **List & Search** (`/buyers`) - SSR pagination, URL-synced filters, debounced search
+3. **View & Edit** (`/buyers/[id]`) - Full CRUD with concurrency control and history
+4. **Import/Export** - CSV import (200 rows max) with validation, filtered export
+
+### ✅ Ownership & Auth (Complete)
+- Username/password authentication (admin: admin/admin123)
+- Users can only edit/delete their own leads
+- Admin can access all records
+
+### ✅ Nice-to-haves (3/5 Implemented)
+- ✅ Tag chips with add/remove functionality
+- ✅ Status tracking with visual indicators
+- ✅ Full-text search (basic string matching only)
+-    Optimistic updates
+- ❌ File upload for attachments(Required Time )
+
+### ✅ Quality Bar (Complete)
+- ✅ Unit tests for CSV and budget validation
+- ✅ Rate limiting on create/update operations
+- ✅ Error boundaries and empty states
+- ✅ Accessibility: labels, keyboard focus, form error announcements

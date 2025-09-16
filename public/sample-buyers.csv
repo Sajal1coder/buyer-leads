@@ -1,0 +1,11 @@
+fullName,email,phone,city,propertyType,bhk,purpose,budgetMin,budgetMax,timeline,source,status,notes,tags
+Rajesh Kumar,rajesh.kumar@email.com,9876543210,Chandigarh,Apartment,3,Buy,5000000,7000000,0-3m,Website,New,Looking for a spacious apartment in Sector 22,"family,urgent,sector22"
+Priya Sharma,priya.sharma@email.com,9876543211,Mohali,Villa,4,Buy,8000000,12000000,3-6m,Referral,Qualified,Interested in luxury villa with garden,"luxury,garden,family"
+Amit Singh,amit.singh@email.com,9876543212,Zirakpur,Plot,,Buy,2000000,3000000,>6m,Other,Contacted,Looking for commercial plot near highway,"commercial,investment,highway"
+Sunita Gupta,sunita.gupta@email.com,9876543213,Panchkula,Apartment,2,Rent,15000,25000,0-3m,Walk-in,Visited,Young professional seeking furnished apartment,"furnished,professional,immediate"
+Vikram Mehta,vikram.mehta@email.com,9876543214,Chandigarh,Office,,Buy,10000000,15000000,3-6m,Other,Negotiation,Expanding business needs office space in IT park,"business,office,itpark"
+Neha Agarwal,neha.agarwal@email.com,9876543215,Mohali,Apartment,1,Rent,12000,18000,0-3m,Website,New,First-time renter looking for budget-friendly option,"budget,firsttime,student"
+Rohit Verma,rohit.verma@email.com,9876543216,Zirakpur,Villa,4,Buy,15000000,20000000,>6m,Referral,Qualified,Joint family looking for spacious villa with parking,"jointfamily,spacious,parking"
+Kavita Jain,kavita.jain@email.com,9876543217,Panchkula,Plot,,Buy,3000000,5000000,3-6m,Other,Contacted,Planning to build custom home on residential plot,"custom,residential,planning"
+Manish Tiwari,manish.tiwari@email.com,9876543218,Chandigarh,Apartment,3,Rent,25000,35000,0-3m,Walk-in,Visited,Corporate executive needs premium apartment,"corporate,premium,executive"
+Deepika Rao,deepika.rao@email.com,9876543219,Mohali,Office,,Rent,50000,80000,0-3m,Other,Converted,Startup company secured office space in tech hub,"startup,techhub,converted"

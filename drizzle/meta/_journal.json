@@ -1,0 +1,13 @@
+{
+  "version": "5",
+  "dialect": "pg",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1758001169479,
+      "tag": "0000_late_slapstick",
+      "breakpoints": true
+    }
+  ]
+}
